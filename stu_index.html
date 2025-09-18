@@ -1,0 +1,738 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>驾校管理系统 - 学员平台</title>
+    <link rel="stylesheet" href="lib/layui-v2.6.3/css/layui.css" />
+    <script src="lib/layui-v2.6.3/layui.js"></script>
+    <style>
+      :root {
+        --primary-color: #165dff;
+        --secondary-color: #0a2463;
+        --accent-color: #3e92cc;
+        --light-color: #f5f7fa;
+        --dark-color: #1d2129;
+        --gray-color: #86909c;
+        --success-color: #00b42a;
+        --warning-color: #ff7d00;
+        --danger-color: #f53f3f;
+        --border-color: #e5e6eb;
+        --shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+        --transition: all 0.3s ease;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      }
+
+      body {
+        background-color: var(--light-color);
+        color: var(--dark-color);
+        display: flex;
+        flex-direction: column;
+        min-height: 100vh;
+      }
+
+      /* 顶部导航栏 */
+      .top_fun {
+        background-color: white;
+        color: var(--dark-color);
+        padding: 0 20px;
+        height: 60px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        box-shadow: var(--shadow);
+        position: relative;
+        z-index: 10;
+      }
+
+      .systemTitle {
+        font-size: 1.4rem;
+        font-weight: 600;
+        color: var(--primary-color);
+        display: flex;
+        align-items: center;
+      }
+
+      .systemTitle::before {
+        content: "";
+        display: inline-block;
+        width: 24px;
+        height: 24px;
+        background-color: var(--primary-color);
+        border-radius: 4px;
+        margin-right: 8px;
+      }
+
+      .top_menu p {
+        color: var(--gray-color);
+        font-size: 0.9rem;
+        margin-top: 4px;
+      }
+
+      .back {
+        color: var(--primary-color);
+        text-decoration: none;
+        font-size: 0.9rem;
+        padding: 6px 14px;
+        border: 1px solid var(--primary-color);
+        border-radius: 4px;
+        transition: var(--transition);
+        display: flex;
+        align-items: center;
+      }
+
+      .back:hover {
+        background-color: var(--primary-color);
+        color: white;
+      }
+
+      .back::before {
+        content: "↵";
+        margin-right: 6px;
+      }
+
+      /* 主内容区布局 */
+      .main-container {
+        display: flex;
+        flex: 1;
+      }
+
+      /* 左侧菜单 */
+      .left_fun {
+        width: 220px;
+        background-color: #ffffff;
+        box-shadow: var(--shadow);
+        transition: var(--transition);
+        z-index: 5;
+        height: calc(100vh - 60px);
+        position: sticky;
+        top: 60px;
+        overflow-y: auto;
+      }
+
+      .left_menu {
+        padding: 15px 0;
+      }
+
+      .left_title {
+        padding: 0 20px 15px;
+        font-size: 0.85rem;
+        text-transform: uppercase;
+        color: var(--gray-color);
+        letter-spacing: 1px;
+      }
+
+      .menu-item {
+        margin-bottom: 2px;
+      }
+
+      .menu-header {
+        padding: 12px 20px;
+        font-size: 0.95rem;
+        cursor: pointer;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        transition: var(--transition);
+      }
+
+      .menu-header:hover {
+        background-color: rgba(22, 93, 255, 0.05);
+        color: var(--primary-color);
+      }
+
+      .toggle-btn {
+        font-size: 0.8rem;
+        transition: var(--transition);
+      }
+
+      .submenu {
+        list-style: none;
+        background-color: rgba(22, 93, 255, 0.03);
+        display: none;
+      }
+
+      .submenu.show {
+        display: block;
+        animation: fadeIn 0.3s ease;
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(5px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .submenu li a {
+        display: block;
+        padding: 10px 20px 10px 40px;
+        font-size: 0.9rem;
+        color: var(--dark-color);
+        text-decoration: none;
+        transition: var(--transition);
+        position: relative;
+      }
+
+      .submenu li a::before {
+        content: "";
+        position: absolute;
+        left: 20px;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 4px;
+        height: 4px;
+        border-radius: 50%;
+        background-color: var(--gray-color);
+        opacity: 0;
+        transition: var(--transition);
+      }
+
+      .submenu li a:hover {
+        background-color: rgba(22, 93, 255, 0.08);
+        color: var(--primary-color);
+        padding-left: 42px;
+      }
+
+      .submenu li a:hover::before {
+        opacity: 1;
+      }
+
+      .submenu li a.active {
+        background-color: rgba(22, 93, 255, 0.1);
+        color: var(--primary-color);
+        font-weight: 500;
+      }
+
+      .submenu li a.active::before {
+        background-color: var(--primary-color);
+        opacity: 1;
+      }
+
+      /* 右侧主内容 */
+      .main-content {
+        flex: 1;
+        padding: 25px;
+        overflow-y: auto;
+        height: calc(100vh - 60px);
+      }
+
+      .content-section {
+        display: none;
+      }
+
+      .content-section.active {
+        display: block;
+        animation: fadeIn 0.3s ease;
+      }
+
+      .stat-title {
+        font-size: 1.5rem;
+        margin-bottom: 20px;
+        font-weight: 600;
+        color: var(--dark-color);
+        display: flex;
+        align-items: center;
+      }
+
+      .stat-title::after {
+        content: "";
+        flex: 1;
+        height: 1px;
+        background-color: var(--border-color);
+        margin-left: 15px;
+      }
+
+      .row {
+        display: flex;
+        gap: 20px;
+        margin-bottom: 30px;
+        flex-wrap: wrap;
+      }
+
+      .col-md-3 {
+        flex: 1;
+        min-width: 220px;
+      }
+
+      .stat-card {
+        background: white;
+        border-radius: 8px;
+        padding: 20px;
+        box-shadow: var(--shadow);
+        transition: var(--transition);
+        border-top: 3px solid var(--primary-color);
+      }
+
+      .stat-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+      }
+
+      .card-header {
+        font-size: 0.95rem;
+        color: var(--gray-color);
+        margin-bottom: 12px;
+        display: flex;
+        align-items: center;
+      }
+
+      .card-header::before {
+        content: "";
+        width: 4px;
+        height: 16px;
+        background-color: var(--primary-color);
+        margin-right: 8px;
+        border-radius: 2px;
+      }
+
+      .card-value {
+        font-size: 1.8rem;
+        font-weight: 600;
+        color: var(--dark-color);
+        margin-bottom: 8px;
+        transition: var(--transition);
+      }
+
+      .stat-card:hover .card-value {
+        color: var(--primary-color);
+      }
+
+      .card-desc {
+        color: var(--gray-color);
+        font-size: 0.85rem;
+        display: flex;
+        align-items: center;
+      }
+
+      .card-desc::after {
+        content: "→";
+        margin-left: 5px;
+        font-size: 0.9rem;
+        opacity: 0;
+        transition: var(--transition);
+      }
+
+      .stat-card:hover .card-desc::after {
+        opacity: 1;
+        margin-left: 8px;
+      }
+
+      .report-table {
+        width: 100%;
+        background: white;
+        border-radius: 8px;
+        box-shadow: var(--shadow);
+        border-collapse: collapse;
+        overflow: hidden;
+      }
+
+      .report-table th,
+      .report-table td {
+        padding: 14px 12px;
+        text-align: left;
+        border-bottom: 1px solid var(--border-color);
+      }
+
+      .report-table th {
+        background-color: var(--light-color);
+        font-weight: 500;
+        font-size: 0.9rem;
+        color: var(--gray-color);
+      }
+
+      .report-table tr:last-child td {
+        border-bottom: none;
+      }
+
+      .report-table tr:hover td {
+        background-color: rgba(22, 93, 255, 0.03);
+      }
+
+      .real-time {
+        color: var(--success-color);
+        font-size: 0.8rem;
+        background-color: rgba(0, 180, 42, 0.1);
+        padding: 2px 8px;
+        border-radius: 12px;
+        margin-left: 10px;
+        display: flex;
+        align-items: center;
+      }
+
+      .real-time::before {
+        content: "";
+        width: 6px;
+        height: 6px;
+        background-color: var(--success-color);
+        border-radius: 50%;
+        margin-right: 4px;
+        animation: pulse 1.5s infinite;
+      }
+
+      @keyframes pulse {
+        0% {
+          opacity: 1;
+        }
+        50% {
+          opacity: 0.5;
+        }
+        100% {
+          opacity: 1;
+        }
+      }
+
+      /* 响应式设计 */
+      @media (max-width: 768px) {
+        .left_fun {
+          width: 0;
+          overflow: hidden;
+        }
+
+        .left_fun.show {
+          width: 220px;
+        }
+
+        .main-content {
+          margin-left: 0;
+          padding: 15px;
+        }
+
+        .row {
+          gap: 15px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="top_fun">
+      <div class="top_menu">
+        <h3 class="systemTitle">学员平台</h3>
+        <p>欢迎使用驾校管理系统！</p>
+      </div>
+      <a href="login.html" class="back">退出登录</a>
+    </div>
+
+    <div class="main-container">
+      <div class="left_fun">
+        <div class="left_menu">
+          <div class="left_title">功能菜单</div>
+          <ul class="left_menu">
+            <!-- 学员管理模块 -->
+            <li class="menu-item">
+              <div class="menu-header">
+                学员管理
+                <span class="toggle-btn">+</span>
+              </div>
+              <ul class="submenu">
+                <li>
+                  <a href="page/stu-reg.html" class="menu-link">学员信息登记</a>
+                </li>
+                <li>
+                  <a href="page/stu-sel.html" class="menu-link">个人信息查询</a>
+                </li>
+                <li>
+                  <a href="page/stu-change.html" class="menu-link"
+                    >学员状态更新</a
+                  >
+                </li>
+              </ul>
+            </li>
+
+            <!-- 教练管理模块 -->
+            <li class="menu-item">
+              <div class="menu-header">
+                教练管理
+                <span class="toggle-btn">+</span>
+              </div>
+              <ul class="submenu">
+                <li>
+                  <a href="page/coa-check.html" class="menu-link"
+                    >教练信息维护</a
+                  >
+                </li>
+                <li>
+                  <a href="page/coa-DataStat.html" class="menu-link"
+                    >教练绩效统计</a
+                  >
+                </li>
+              </ul>
+            </li>
+
+            <!-- 课程管理模块 -->
+            <li class="menu-item">
+              <div class="menu-header">
+                课程管理
+                <span class="toggle-btn">+</span>
+              </div>
+              <ul class="submenu">
+                <li>
+                  <a href="page/class-manage.html" class="menu-link"
+                    >课程预约管理</a
+                  >
+                </li>
+                <li>
+                  <a href="page/class-rpt.html" class="menu-link"
+                    >课程评价收集</a
+                  >
+                </li>
+              </ul>
+            </li>
+
+            <!-- 预约管理模块 -->
+            <li class="menu-item">
+              <div class="menu-header">
+                预约管理
+                <span class="toggle-btn">+</span>
+              </div>
+              <ul class="submenu">
+                <li>
+                  <a href="page/res-application.html" class="menu-link"
+                    >预约课程申请</a
+                  >
+                </li>
+                <li>
+                  <a href="page/res-sel.html" class="menu-link">预约信息查询</a>
+                </li>
+                <li>
+                  <a href="page/res-delete.html" class="menu-link"
+                    >预约信息删除</a
+                  >
+                </li>
+              </ul>
+            </li>
+
+            <!-- 考试管理模块 -->
+            <li class="menu-item">
+              <div class="menu-header">
+                考试管理
+                <span class="toggle-btn">+</span>
+              </div>
+              <ul class="submenu">
+                <li>
+                  <a href="page/exam-stu-search.html" class="menu-link"
+                    >考试结果查询</a
+                  >
+                </li>
+              </ul>
+            </li>
+
+            <!-- 数据统计 -->
+            <li class="menu-item">
+              <div class="menu-header">
+                数据统计
+                <span class="toggle-btn">-</span>
+              </div>
+              <ul class="submenu show">
+                <li>
+                  <a
+                    href="#"
+                    class="menu-link active"
+                    data-target="stats-dashboard"
+                    >首页统计</a
+                  >
+                </li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- 右侧主内容区 -->
+      <div class="main-content">
+        <!-- 数据统计面板 -->
+        <div id="stats-dashboard" class="content-section active">
+          <div class="stat-title">数据统计</div>
+
+          <!-- 核心指标统计卡片 -->
+          <div class="row">
+            <div class="col-md-3">
+              <div class="stat-card">
+                <div class="card-header">学员统计</div>
+                <div class="card-value">1568</div>
+                <div class="card-desc">当前学员总记录数</div>
+              </div>
+            </div>
+            <div class="col-md-3">
+              <div class="stat-card">
+                <div class="card-header">教练统计</div>
+                <div class="card-value">42</div>
+                <div class="card-desc">当前教练总记录数</div>
+              </div>
+            </div>
+            <div class="col-md-3">
+              <div class="stat-card">
+                <div class="card-header">考试统计</div>
+                <div class="card-value">237</div>
+                <div class="card-desc">本月考试总记录数</div>
+              </div>
+            </div>
+            <div class="col-md-3">
+              <div class="stat-card">
+                <div class="card-header">预约统计</div>
+                <div class="card-value">89</div>
+                <div class="card-desc">当前待处理预约数</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 报表统计 -->
+          <div class="stat-title">
+            报表统计
+            <span class="real-time">实时</span>
+          </div>
+          <table cellspacing="0" class="report-table">
+            <thead>
+              <tr>
+                <th>学员状态</th>
+                <th>人数</th>
+                <th>占比</th>
+                <th>更新时间</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>报名未学车</td>
+                <td>324</td>
+                <td>20.7%</td>
+                <td>2024-05-20 10:30</td>
+              </tr>
+              <tr>
+                <td>正在学车</td>
+                <td>876</td>
+                <td>55.8%</td>
+                <td>2024-05-20 10:30</td>
+              </tr>
+              <tr>
+                <td>待考试</td>
+                <td>215</td>
+                <td>13.7%</td>
+                <td>2024-05-20 10:30</td>
+              </tr>
+              <tr>
+                <td>考试通过</td>
+                <td>153</td>
+                <td>9.8%</td>
+                <td>2024-05-20 10:30</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- 动态内容加载区域 -->
+        <div id="dynamic-content" class="content-section"></div>
+      </div>
+    </div>
+
+    <script>
+      // 菜单展开/折叠逻辑
+      const menuHeaders = document.querySelectorAll(".menu-header");
+
+      menuHeaders.forEach((header) => {
+        header.addEventListener("click", function () {
+          const submenu = this.nextElementSibling;
+          const toggleBtn = this.querySelector(".toggle-btn");
+
+          // 关闭其他已展开的菜单
+          document.querySelectorAll(".submenu.show").forEach((menu) => {
+            if (menu !== submenu) {
+              menu.classList.remove("show");
+              menu.previousElementSibling.querySelector(
+                ".toggle-btn"
+              ).textContent = "+";
+            }
+          });
+
+          // 切换当前菜单
+          submenu.classList.toggle("show");
+          toggleBtn.textContent = submenu.classList.contains("show")
+            ? "-"
+            : "+";
+        });
+      });
+
+      // 菜单点击加载内容逻辑
+      const menuLinks = document.querySelectorAll(".menu-link");
+      const contentSections = document.querySelectorAll(".content-section");
+
+      menuLinks.forEach((link) => {
+        link.addEventListener("click", function (e) {
+          e.preventDefault();
+
+          // 移除所有链接的active类
+          menuLinks.forEach((l) => l.classList.remove("active"));
+          // 给当前点击的链接添加active类
+          this.classList.add("active");
+
+          // 获取目标内容区域
+          const target = this.getAttribute("data-target");
+          const href = this.getAttribute("href");
+
+          // 隐藏所有内容区域
+          contentSections.forEach((section) => {
+            section.classList.remove("active");
+          });
+
+          if (target === "stats-dashboard") {
+            // 显示统计面板
+            document.getElementById("stats-dashboard").classList.add("active");
+          } else {
+            // 显示动态内容区域并加载页面
+            const dynamicContent = document.getElementById("dynamic-content");
+            dynamicContent.classList.add("active");
+
+            // 使用fetch加载页面内容
+            fetch(href)
+              .then((response) => {
+                if (!response.ok) {
+                  throw new Error("Network response was not ok");
+                }
+                return response.text();
+              })
+              .then((html) => {
+                dynamicContent.innerHTML = html;
+
+                const scripts = dynamicContent.querySelectorAll("script");
+                scripts.forEach((oldScript) => {
+                  const newScript = document.createElement("script");
+                  Array.from(oldScript.attributes).forEach((attr) => {
+                    newScript.setAttribute(attr.name, attr.value);
+                  });
+                  newScript.textContent = oldScript.textContent;
+                  oldScript.parentNode.replaceChild(newScript, oldScript);
+                });
+              })
+              .catch((error) => {
+                dynamicContent.innerHTML = `<div class="error-message">无法加载页面: ${error.message}</div>`;
+                console.error("Error loading page:", error);
+              });
+          }
+        });
+      });
+
+      // 响应式菜单控制（小屏幕）
+      function handleResize() {
+        const leftFun = document.querySelector(".left_fun");
+        if (window.innerWidth <= 768) {
+          leftFun.classList.remove("show");
+        } else {
+          leftFun.classList.add("show");
+        }
+      }
+
+      // 初始化响应式状态
+      window.addEventListener("resize", handleResize);
+      handleResize();
+    </script>
+  </body>
+</html>

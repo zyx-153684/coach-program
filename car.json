@@ -1,0 +1,34 @@
+[
+  {
+    "id": 1,
+    "carId": "872345 (粤A1234学)",
+    "person": "张三",
+    "duration": "2023-05-15",
+    "courseName": "C1手动挡",
+    "isrepair": "1"
+  },
+  {
+    "id": 2,
+    "carId": "654291 (粤B5678学)",
+    "person": "李四",
+    "duration": "2023-06-20",
+    "courseName": "C2自动挡",
+    "isrepair": "0"
+  },
+  {
+    "id": 3,
+    "carId": "129873 (粤C9012学)",
+    "person": "王五",
+    "duration": "2023-07-05",
+    "courseName": "C3手动挡",
+    "isrepair": "1"
+  },
+  {
+    "id": 4,
+    "carId": "872345 (粤A1234学)",
+    "person": "赵六",
+    "duration": "2023-08-12",
+    "courseName": "C4自动挡",
+    "isrepair": "0"
+  }
+]

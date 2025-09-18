@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>驾校管理系统 - 登录界面</title>
+    <!-- 引入图标库提升界面美观度 -->
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css"
+    />
+    <style>
+      body {
+        background-color: #5293f5ea;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+      }
+      .login-container {
+        width: 100%;
+        max-width: 420px;
+        background-color: #ffffff;
+        border-radius: 12px;
+
+        padding: 40px 30px;
+      }
+
+      /* 登录标题样式 */
+      .login-title {
+        text-align: center;
+        font-size: 24px;
+        font-weight: 700;
+        color: #2c3e50;
+        margin-bottom: 30px;
+      }
+
+      /* 表单输入样式 */
+      .input-group {
+        margin-bottom: 22px;
+      }
+
+      .input-group label {
+        display: block;
+        font-size: 14px;
+        color: #34495e;
+        margin-bottom: 8px;
+      }
+
+      .input-wrapper {
+        position: relative;
+      }
+
+      .input-wrapper i {
+        position: absolute;
+        left: 14px;
+        top: 50%;
+        margin-top: -7px;
+        color: #95a5a6;
+        font-size: 16px;
+      }
+
+      .input-wrapper input {
+        width: 100%;
+        height: 46px;
+        /* padding: 0 14px 0 42px; */
+        border: 1px solid #bdc3c7;
+        border-radius: 6px;
+        font-size: 15px;
+        color: #2c3e50;
+        transition: border-color 0.3s;
+      }
+
+      .input-wrapper input:focus {
+        outline: none;
+        border-color: #3498db;
+      }
+
+      /* 登录按钮样式 */
+      .login-btn {
+        width: 100%;
+        height: 48px;
+        background-color: #3498db;
+        color: #fff;
+        border: none;
+        border-radius: 6px;
+        font-size: 16px;
+        font-weight: 500;
+        cursor: pointer;
+        transition: background-color 0.3s;
+        margin-bottom: 20px;
+      }
+
+      .login-btn:hover {
+        background-color: #2980b9;
+      }
+      .required::before {
+        /* 星号内容 */
+        content: "*";
+        /* 红色 */
+        color: #ff0000;
+        /* 与文字保持一点距离 */
+        margin-right: 4px;
+        /* 星号加粗 */
+        font-weight: bold;
+      }
+        .register-link {
+            margin-top: 1rem; /* 注册链接与登录按钮的间距 */
+            text-align: center; /* 注册链接居中 */
+        }
+        .text-primary {
+            color: #3498db; /* 主要颜色 */
+            text-decoration: none; /* 去掉下划线 */
+            font-size: 22px;
+        }
+    </style>
+  </head>
+  <body>
+    <!-- 登录容器 -->
+    <div class="login-container">
+      <h2 class="login-title" style="margin-right: 8px">驾校管理系统
+      </h2>
+ <div class="identity-select">
+                    <div class="form-check form-check-inline">
+                        <input class="form-check-input" type="radio" name="identity" id="student" value="student" checked>
+                        <label class="form-check-label" for="student">学员</label>
+                   
+                        <input class="form-check-input" type="radio" name="identity" id="coach" value="coach">
+                        <label class="form-check-label" for="coach">教练</label>
+                    </div>
+                </div>
+      <!-- 登录表单） -->
+      <form id="loginForm" >
+        <!-- 账号输入组 -->
+        <div class="input-group">
+          <label for="username"  class="required">账号</label>
+    
+          <div class="input-wrapper">
+            <input
+              type="text"
+              id="username"
+              placeholder="请输入您的账号"
+              required
+            />
+            
+          </div>
+        </div>
+
+        <!-- 密码输入组 -->
+        <div class="input-group">
+          <label for="password"  class="required">密码</label>
+          <div class="input-wrapper">
+
+            <input
+              type="password"
+              id="password"
+              placeholder="请输入您的密码"
+              required
+            />
+          </div>
+        </div>
+
+        <!-- 登录按钮 -->
+        <div style="display: flex; justify-content: center;">
+          <button type="submit" class="login-btn">登录</button>
+        </div>
+         <div class="register-link">
+                    <span>还没有账号？</span>
+                    <a href="register.html" class="text-primary">点击注册</a>
+                </div>
+      </form>
+      <script>
+       const loginForm = document.getElementById('loginForm');
+        
+        loginForm.addEventListener('submit', function(e) {
+            // 阻止表单默认提交行为（避免页面刷新）
+             e.preventDefault();
+            
+            // 1. 获取输入值与选中的身份
+            const username = document.getElementById('username').value.trim();
+            const password = document.getElementById('password').value.trim();
+          const isStudent = document.getElementById('student').checked;
+            
+            // 2. 简单前端验证（确保账号密码不为空）
+            if (!username || !password) {
+                alert('请输入完整的账号和密码！');
+                return;
+            }
+             const identityText = isStudent ? '学员' : '教练';
+           if (isStudent) {
+            window.location.href = "stu_index.html";
+             alert(identityText+ " " + username + " 登录成功，即将跳转！");
+} else {
+window.location.href ="coach_index.html";
+ alert(identityText + " " + username + " 登录成功，即将跳转！");
+ }
+        });
+    </script>
+  </body>
+</html>
