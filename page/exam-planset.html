@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>驾校考试计划安排</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#165DFF',
+                        secondary: '#36CFC9',
+                        accent: '#FF7D00',
+                        purple: '#7B61FF',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-gray-50 font-sans text-gray-800">
+    <!-- 顶部导航栏 -->
+    <header class="bg-primary text-white shadow-md fixed w-full top-0 z-50">
+        <div class="container mx-auto px-4 py-4 flex justify-between items-center">
+            <div class="flex items-center space-x-2">
+                <i class="fa fa-car text-2xl"></i>
+                <h1 class="text-xl font-bold">平安驾校</h1>
+            </div>
+            <button class="md:hidden text-white" id="menu-toggle">
+                <i class="fa fa-bars text-xl"></i>
+            </button>
+            <nav class="hidden md:flex space-x-6">
+                <a href="res-application.html" class="hover:text-gray-200 flex items-center">
+                    <i class="fa fa-calendar mr-1"></i> 报名
+                </a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- 主要内容 -->
+    <main class="container mx-auto px-4 pt-24 pb-16">
+        <!-- 页面标题 -->
+        <div class="text-center mb-8">
+            <h2 class="text-2xl font-bold mb-3">驾校考试计划安排</h2>
+            <p class="text-gray-600 max-w-2xl mx-auto">包含科目一至科目四的考试日期、地点、场次、最大报考人数及负责老师信息</p>
+        </div>
+
+        <!-- 考试计划卡片 -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="exam-cards-container">
+            <!-- 科目一考试 -->
+            <div class="bg-white rounded-xl overflow-hidden shadow exam-card" data-subject="1">
+                <div class="bg-primary text-white p-4">
+                    <div class="flex justify-between items-center">
+                        <h3 class="text-xl font-bold">科目一：理论考试</h3>
+                        <span class="bg-white text-primary px-3 py-1 rounded-full text-sm font-medium">科目一</span>
+                    </div>
+                </div>
+                <div class="p-5">
+                    <ul class="space-y-3">
+                        <li class="flex items-start">
+                            <i class="fa fa-calendar text-primary mt-1 mr-3 w-5 text-center"></i>
+                            <div>
+                                <span class="text-gray-500">考试日期</span>
+                                <p class="font-medium">2023年10月15日</p>
+                            </div>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa fa-map-marker text-primary mt-1 mr-3 w-5 text-center"></i>
+                            <div>
+                                <span class="text-gray-500">考试地点</span>
+                                <p class="font-medium">市车管所理论考场</p>
+                            </div>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa fa-clock-o text-primary mt-1 mr-3 w-5 text-center"></i>
+                            <div>
+                                <span class="text-gray-500">考试场次</span>
+                                <p class="font-medium">上午 9:00-11:00</p>
+                            </div>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa fa-users text-primary mt-1 mr-3 w-5 text-center"></i>
+                            <div>
+                                <span class="text-gray-500">最大报考人数</span>
+                                <p class="font-medium">100人</p>
+                            </div>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa fa-user text-primary mt-1 mr-3 w-5 text-center"></i>
+                            <div>
+                                <span class="text-gray-500">负责老师</span>
+                                <p class="font-medium">张老师</p>
+                            </div>
+                        </li>
+                    </ul>
+                    <div class="mt-4 pt-4 border-t border-gray-100">
+                        <span class="inline-block bg-green-100 text-green-800 text-xs px-3 py-1 rounded-full">可报名</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 科目二考试 -->
+            <div class="bg-white rounded-xl overflow-hidden shadow exam-card" data-subject="2">
+                <div class="bg-secondary text-white p-4">
+                    <div class="flex justify-between items-center">
+                        <h3 class="text-xl font-bold">科目二：场地五项</h3>
+                        <span class="bg-white text-secondary px-3 py-1 rounded-full text-sm font-medium">科目二</span>
+                    </div>
+                </div>
+                <div class="p-5">
+                    <ul class="space-y-3">
+                        <li class="flex items-start">
+                            <i class="fa fa-calendar text-secondary mt-1 mr-3 w-5 text-center"></i>
+                            <div>
+                                <span class="text-gray-500">考试日期</span>
+                                <p class="font-medium">2023年10月20日</p>
+                            </div>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa fa-map-marker text-secondary mt-1 mr-3 w-5 text-center"></i>
+                            <div>
+                                <span class="text-gray-500">考试地点</span>
+                                <p class="font-medium">平安驾校考场A区</p>
+                            </div>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa fa-clock-o text-secondary mt-1 mr-3 w-5 text-center"></i>
+                            <div>
+                                <span class="text-gray-500">考试场次</span>
+                                <p class="font-medium">上午 8:30-12:00</p>
+                                <p class="font-medium">下午 13:30-17:00</p>
+                            </div>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa fa-users text-secondary mt-1 mr-3 w-5 text-center"></i>
+                            <div>
+                                <span class="text-gray-500">最大报考人数</span>
+                                <p class="font-medium">80人/场</p>
+                            </div>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa fa-user text-secondary mt-1 mr-3 w-5 text-center"></i>
+                            <div>
+                                <span class="text-gray-500">负责老师</span>
+                                <p class="font-medium">李教练</p>
+                            </div>
+                        </li>
+                    </ul>
+                    <div class="mt-4 pt-4 border-t border-gray-100">
+                        <span class="inline-block bg-green-100 text-green-800 text-xs px-3 py-1 rounded-full">可报名</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 科目三考试 -->
+            <div class="bg-white rounded-xl overflow-hidden shadow exam-card" data-subject="3">
+                <div class="bg-accent text-white p-4">
+                    <div class="flex justify-between items-center">
+                        <h3 class="text-xl font-bold">科目三：道路驾驶</h3>
+                        <span class="bg-white text-accent px-3 py-1 rounded-full text-sm font-medium">科目三</span>
+                    </div>
+                </div>
+                <div class="p-5">
+                    <ul class="space-y-3">
+                        <li class="flex items-start">
+                            <i class="fa fa-calendar text-accent mt-1 mr-3 w-5 text-center"></i>
+                            <div>
+                                <span class="text-gray-500">考试日期</span>
+                                <p class="font-medium">2023年10月25日</p>
+                            </div>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa fa-map-marker text-accent mt-1 mr-3 w-5 text-center"></i>
+                            <div>
+                                <span class="text-gray-500">考试地点</span>
+                                <p class="font-medium">城东考试路线</p>
+                            </div>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa fa-clock-o text-accent mt-1 mr-3 w-5 text-center"></i>
+                            <div>
+                                <span class="text-gray-500">考试场次</span>
+                                <p class="font-medium">上午 8:00-12:00</p>
+                                <p class="font-medium">下午 13:00-17:00</p>
+                            </div>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa fa-users text-accent mt-1 mr-3 w-5 text-center"></i>
+                            <div>
+                                <span class="text-gray-500">最大报考人数</span>
+                                <p class="font-medium">60人/场</p>
+                            </div>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa fa-user text-accent mt-1 mr-3 w-5 text-center"></i>
+                            <div>
+                                <span class="text-gray-500">负责老师</span>
+                                <p class="font-medium">王教练</p>
+                            </div>
+                        </li>
+                    </ul>
+                    <div class="mt-4 pt-4 border-t border-gray-100">
+                        <span class="inline-block bg-yellow-100 text-yellow-800 text-xs px-3 py-1 rounded-full">即将满额</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 科目四考试 -->
+            <div class="bg-white rounded-xl overflow-hidden shadow exam-card" data-subject="4">
+                <div class="bg-purple text-white p-4">
+                    <div class="flex justify-between items-center">
+                        <h3 class="text-xl font-bold">科目四：安全文明</h3>
+                        <span class="bg-white text-purple px-3 py-1 rounded-full text-sm font-medium">科目四</span>
+                    </div>
+                </div>
+                <div class="p-5">
+                    <ul class="space-y-3">
+                        <li class="flex items-start">
+                            <i class="fa fa-calendar text-purple mt-1 mr-3 w-5 text-center"></i>
+                            <div>
+                                <span class="text-gray-500">考试日期</span>
+                                <p class="font-medium">2023年10月30日</p>
+                            </div>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa fa-map-marker text-purple mt-1 mr-3 w-5 text-center"></i>
+                            <div>
+                                <span class="text-gray-500">考试地点</span>
+                                <p class="font-medium">市车管所理论考场</p>
+                            </div>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa fa-clock-o text-purple mt-1 mr-3 w-5 text-center"></i>
+                            <div>
+                                <span class="text-gray-500">考试场次</span>
+                                <p class="font-medium">下午 14:00-16:00</p>
+                            </div>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa fa-users text-purple mt-1 mr-3 w-5 text-center"></i>
+                            <div>
+                                <span class="text-gray-500">最大报考人数</span>
+                                <p class="font-medium">120人</p>
+                            </div>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa fa-user text-purple mt-1 mr-3 w-5 text-center"></i>
+                            <div>
+                                <span class="text-gray-500">负责老师</span>
+                                <p class="font-medium">刘老师</p>
+                            </div>
+                        </li>
+                    </ul>
+                    <div class="mt-4 pt-4 border-t border-gray-100">
+                        <span class="inline-block bg-green-100 text-green-800 text-xs px-3 py-1 rounded-full">可报名</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 下一期科目一考试 -->
+            <div class="bg-white rounded-xl overflow-hidden shadow exam-card" data-subject="1">
+                <div class="bg-primary text-white p-4">
+                    <div class="flex justify-between items-center">
+                        <h3 class="text-xl font-bold">科目一：理论考试</h3>
+                        <span class="bg-white text-primary px-3 py-1 rounded-full text-sm font-medium">科目一</span>
+                    </div>
+                </div>
+                <div class="p-5">
+                    <ul class="space-y-3">
+                        <li class="flex items-start">
+                            <i class="fa fa-calendar text-primary mt-1 mr-3 w-5 text-center"></i>
+                            <div>
+                                <span class="text-gray-500">考试日期</span>
+                                <p class="font-medium">2023年11月5日</p>
+                            </div>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa fa-map-marker text-primary mt-1 mr-3 w-5 text-center"></i>
+                            <div>
+                                <span class="text-gray-500">考试地点</span>
+                                <p class="font-medium">市车管所理论考场</p>
+                            </div>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa fa-clock-o text-primary mt-1 mr-3 w-5 text-center"></i>
+                            <div>
+                                <span class="text-gray-500">考试场次</span>
+                                <p class="font-medium">下午 14:00-16:00</p>
+                            </div>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa fa-users text-primary mt-1 mr-3 w-5 text-center"></i>
+                            <div>
+                                <span class="text-gray-500">最大报考人数</span>
+                                <p class="font-medium">100人</p>
+                            </div>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa fa-user text-primary mt-1 mr-3 w-5 text-center"></i>
+                            <div>
+                                <span class="text-gray-500">负责老师</span>
+                                <p class="font-medium">张老师</p>
+                            </div>
+                        </li>
+                    </ul>
+                    <div class="mt-4 pt-4 border-t border-gray-100">
+                        <span class="inline-block bg-green-100 text-green-800 text-xs px-3 py-1 rounded-full">可报名</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 考试说明 -->
+        <div class="mt-8 bg-white rounded-xl shadow-md p-6">
+            <h3 class="text-xl font-bold mb-4 flex items-center">
+                <i class="fa fa-info-circle text-primary mr-2"></i> 考试注意事项
+            </h3>
+            <div class="grid md:grid-cols-2 gap-6">
+                <div>
+                    <ul class="space-y-2">
+                        <li class="flex items-start">
+                            <i class="fa fa-check-circle text-green-500 mt-1 mr-2"></i>
+                            <span>请在考试前3天完成报名缴费</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa fa-check-circle text-green-500 mt-1 mr-2"></i>
+                            <span>考试当天请携带身份证原件，提前30分钟到达</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa fa-check-circle text-green-500 mt-1 mr-2"></i>
+                            <span>科目一和科目四为理论考试，90分合格</span>
+                        </li>
+                    </ul>
+                </div>
+                <div>
+                    <ul class="space-y-2">
+                        <li class="flex items-start">
+                            <i class="fa fa-check-circle text-green-500 mt-1 mr-2"></i>
+                            <span>科目二和科目三为实操考试，科目二80分合格，科目三90分合格</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fa fa-check-circle text-green-500 mt-1 mr-2"></i>
+                            <span>咨询电话：010-12345678</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script>
+    </script>
+</body>
+</html>

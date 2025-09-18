@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>驾校管理系统 - 学员信息修改</title>
+    <link
+      rel="stylesheet"
+      href="../lib/layui-v2.6.3/css/layui.css"
+      media="all"
+    />
+    <link rel="stylesheet" href="../css/layuimini.css" media="all" />
+  </head>
+  <body>
+    <script type="text/html" id="studentTableToolbar">
+      <div class="layui-btn-container">
+        <!-- 这里的lay-event="add"和delete在后面的JS代码中要用 -->
+        <a href="stu-reg.html">
+          <button
+            class="layui-btn layui-btn-normal layui-btn-sm data-add-btn"
+            lay-event="add"
+          >
+            添加用户
+          </button></a
+        >
+        <button
+          class="layui-btn layui-btn-sm layui-btn-danger data-delete-btn"
+          lay-event="delete"
+        >
+          批量删除
+        </button>
+      </div>
+    </script>
+    <!--工具栏设置结束-->
+    <!-- 数据表格定义，先隐藏起来，内容由后面的JS代码动态产生；lay-filter="studentTableFilter"在后面的JS代码里用 -->
+    <table
+      class="layui-hide"
+      id="studentTable"
+      lay-filter="studentTableFilter"
+    ></table>
+    <!--用户状态列（看表格预览效果），id="userStatus"是程序员自定，后面JS中用-->
+    <script type="text/html" id="userStatus">
+      <select name="status" lay-event="open" lay-filter="modifystatus" class="layui-select">
+        <option value="1" {{ d.status == '1' ? 'selected' : '' }}>报名未学车</option>
+        <option value="2" {{ d.status == '2' ? 'selected' : '' }}>正在学车</option>
+        <option value="3" {{ d.status == '3' ? 'selected' : '' }}>待考试</option>
+        <option value="4" {{ d.status == '4' ? 'selected' : '' }}>考试通过</option>
+        <option value="4" {{ d.status == '5' ? 'selected' : '' }}>考试未通过</option>
+      </select>
+    </script>
+
+    <!-- 定义表格最后一列：操作 ；lay-event="detail"、 lay-event="edit"、lay-event="delete"后面JS会用到-->
+    <script type="text/html" id="studentTableOperation">
+      <a
+        class="layui-btn layui-btn-normal layui-btn-xs data-count-edit"
+        lay-event="detail"
+        >查看详情</a
+      >
+      <a class="layui-btn  layui-btn-xs data-count-edit" lay-event="edit"
+        >修改</a
+      >
+      <a
+        class="layui-btn layui-btn-xs layui-btn-danger data-count-delete"
+        lay-event="delete"
+        >删除</a
+      >
+    </script>
+
+    <script src="../lib/layui-v2.6.3/layui.js"></script>
+    <script>
+      // 使用Layui的表单和表格模块
+      layui.use(["form", "table"], function () {
+        var $ = layui.jquery; // 获得jQuery
+        form = layui.form; // 获得表单模块
+        table = layui.table; // 获得表格模块
+
+        //渲染表格，也就是设置表格
+        table.render({
+          elem: "#studentTable", // 上面表格的id
+          url: "userchange.json", // 表格数据JSON文件的位置
+          toolbar: "#studentTableToolbar", // 工具栏的id，上面定义的 ；不写的话工具栏不会出现
+          defaultToolbar: [
+            "filter",
+            "exports",
+            "print",
+            {
+              title: "提示",
+              layEvent: "LAYTABLE_TIPS",
+              icon: "layui-icon-tips",
+            },
+          ],
+          cols: [
+            [
+              // 列定义
+              { type: "checkbox", width: 50 },
+              { field: "id", width: 80, title: "ID", sort: true },
+              { field: "realname", width: 80, title: "姓名" },
+              { field: "age", width: 100, title: "年龄", sort: true },
+              { field: "gender", width: 100, title: "性别" },
+              { field: "telephone", width: 120, title: "手机号码" },
+              { field: "classname", width: 160, title: "课程类型" },
+
+              {
+                field: "status",
+                width: 150,
+                title: "学员状态",
+                // 引用上面定义的四种状态选择框模板
+                templet: "#userStatus",
+                unresize: true,
+                align: "center",
+                // 如果需要编辑功能，可以添加edit属性
+                // edit: "text"
+              },
+              {
+                title: "操作",
+                minWidth: 130,
+                toolbar: "#studentTableOperation",
+                align: "center",
+              },
+            ],
+          ],
+          limits: [10, 15, 20], // 每页显示条数切换
+          limit: 15, // 每页默认显示15条数据
+          page: true, // 不写的话，分页显示不会显示
+          skin: "line", // 表格有边框
+        });
+      }); // use函数结束
+    </script>
+  </body>
+</html>

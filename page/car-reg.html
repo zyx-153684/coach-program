@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>教练车登记</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+      href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css"
+      rel="stylesheet"
+    />
+    <style>
+      .back {
+        display: inline-block;
+        margin-right: 10px; /* 修复语法错误 */
+        color: white;
+        text-decoration: none;
+        font-size: 16px;
+        border: 1px solid #0d6efd;
+        background-color: #0d6efd;
+        padding: 6px 10px;
+        border-radius: 6px;
+      }
+      .back:hover {
+        color: white;
+        background-color: #0b5ed7;
+        border-color: #0a58ca;
+      }
+    </style>
+  </head>
+  <body class="bg-gray-50 p-4 md:p-8">
+    <div class="max-w-3xl mx-auto bg-white rounded-xl shadow-md p-6 md:p-8">
+      <h2 class="text-2xl font-bold text-gray-800 mb-6 flex items-center">
+        <i class="fa fa-car text-blue-600 mr-3"></i>教练车登记
+      </h2>
+      <a href="../stu_index.html" class="back">返回首页</a>
+      <form id="carForm" class="space-y-5">
+        <!-- 车辆编号 (系统生成随机数) -->
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-1"
+            >车辆编号</label
+          >
+          <input
+            type="text"
+            id="carId"
+            class="form-input bg-gray-50"
+            readonly
+          />
+        </div>
+
+        <!-- 基本信息 -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <div>
+            <label
+              for="licensePlate"
+              class="block text-sm font-medium text-gray-700 mb-1"
+              >车牌号 <span class="text-red-500">*</span></label
+            >
+            <input
+              type="text"
+              id="licensePlate"
+              class="form-input"
+              required
+              placeholder="例如: 粤A1234学"
+            />
+          </div>
+          <div>
+            <label
+              for="model"
+              class="block text-sm font-medium text-gray-700 mb-1"
+              >车辆型号 <span class="text-red-500">*</span></label
+            >
+            <input
+              type="text"
+              id="model"
+              class="form-input"
+              required
+              placeholder="例如: 大众桑塔纳"
+            />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <div>
+            <label
+              for="frameNo"
+              class="block text-sm font-medium text-gray-700 mb-1"
+              >车架号 <span class="text-red-500">*</span></label
+            >
+            <input
+              type="text"
+              id="frameNo"
+              class="form-input"
+              required
+              placeholder="车辆识别代号"
+            />
+          </div>
+          <div>
+            <label
+              for="engineNo"
+              class="block text-sm font-medium text-gray-700 mb-1"
+              >发动机号 <span class="text-red-500">*</span></label
+            >
+            <input type="text" id="engineNo" class="form-input" required />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+          <div>
+            <label
+              for="purchaseDate"
+              class="block text-sm font-medium text-gray-700 mb-1"
+              >购买日期 <span class="text-red-500">*</span></label
+            >
+            <input type="date" id="purchaseDate" class="form-input" required />
+          </div>
+          <div>
+            <label
+              for="serviceLife"
+              class="block text-sm font-medium text-gray-700 mb-1"
+              >使用年限(年)</label
+            >
+            <input
+              type="number"
+              id="serviceLife"
+              class="form-input"
+              min="1"
+              max="20"
+              value="8"
+              placeholder="默认8年"
+            />
+          </div>
+          <div>
+            <label
+              for="insuranceExpiry"
+              class="block text-sm font-medium text-gray-700 mb-1"
+              >保险到期时间 <span class="text-red-500">*</span></label
+            >
+            <input
+              type="date"
+              id="insuranceExpiry"
+              class="form-input"
+              required
+            />
+          </div>
+        </div>
+
+        <!-- 附件上传 -->
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-3"
+            >附件上传</label
+          >
+
+          <div class="mb-4">
+            <p class="text-sm text-gray-600 mb-2">行驶证</p>
+            <div class="upload-area" id="licenseUpload">
+              <input
+                type="file"
+                id="licenseFile"
+                class="hidden"
+                accept=".jpg,.jpeg,.png,.pdf"
+              />
+              <i class="fa fa-upload text-gray-400 text-2xl mb-2"></i>
+              <p class="text-sm text-gray-500">点击上传或拖拽文件至此处</p>
+            </div>
+          </div>
+
+          <div>
+            <p class="text-sm text-gray-600 mb-2">保险单</p>
+            <div class="upload-area" id="insuranceUpload">
+              <input
+                type="file"
+                id="insuranceFile"
+                class="hidden"
+                accept=".jpg,.jpeg,.png,.pdf"
+              />
+              <i class="fa fa-upload text-gray-400 text-2xl mb-2"></i>
+              <p class="text-sm text-gray-500">点击上传或拖拽文件至此处</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 提交按钮 -->
+        <div class="pt-3 flex justify-end">
+          <button type="submit" class="btn-primary flex items-center">
+            <i class="fa fa-save mr-2"></i>保存信息
+          </button>
+        </div>
+      </form>
+    </div>
+
+    <script>
+      // 生成随机数作为车辆编号（6位数字）
+      function generateCarId() {
+        // 生成100000到999999之间的随机整数
+        return Math.floor(100000 + Math.random() * 900000).toString();
+      }
+
+      // 页面加载时生成车辆编号
+      document.addEventListener("DOMContentLoaded", () => {
+        document.getElementById("carId").value = generateCarId();
+
+        // 上传区域点击事件
+        document
+          .getElementById("licenseUpload")
+          .addEventListener("click", () => {
+            document.getElementById("licenseFile").click();
+          });
+
+        document
+          .getElementById("insuranceUpload")
+          .addEventListener("click", () => {
+            document.getElementById("insuranceFile").click();
+          });
+
+        // 显示已选择的文件名
+        document
+          .getElementById("licenseFile")
+          .addEventListener("change", (e) => {
+            if (e.target.files[0]) {
+              document.querySelector("#licenseUpload p").textContent =
+                e.target.files[0].name;
+            }
+          });
+
+        document
+          .getElementById("insuranceFile")
+          .addEventListener("change", (e) => {
+            if (e.target.files[0]) {
+              document.querySelector("#insuranceUpload p").textContent =
+                e.target.files[0].name;
+            }
+          });
+      });
+
+      // 表单提交处理
+      document.getElementById("carForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+
+        // 收集表单数据
+        const formData = {
+          carId: document.getElementById("carId").value,
+          licensePlate: document.getElementById("licensePlate").value,
+          model: document.getElementById("model").value,
+          frameNo: document.getElementById("frameNo").value,
+          engineNo: document.getElementById("engineNo").value,
+          purchaseDate: document.getElementById("purchaseDate").value,
+          serviceLife: document.getElementById("serviceLife").value,
+          insuranceExpiry: document.getElementById("insuranceExpiry").value,
+          licenseFile:
+            document.getElementById("licenseFile").files[0]?.name || "",
+          insuranceFile:
+            document.getElementById("insuranceFile").files[0]?.name || "",
+        };
+
+        // 模拟提交成功
+        console.log("车辆登记信息:", formData);
+        alert(`车辆信息登记成功！\n车辆编号: ${formData.carId}`);
+
+        // 重置表单并生成新编号
+        e.target.reset();
+        document.getElementById("carId").value = generateCarId();
+        document.getElementById("serviceLife").value = 8;
+        document.querySelectorAll(".upload-area p").forEach((p) => {
+          p.textContent = "点击上传或拖拽文件至此处";
+        });
+      });
+    </script>
+  </body>
+</html>

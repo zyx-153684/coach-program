@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>驾校管理系统 - 课程管理</title>
+    <link
+      rel="stylesheet"
+      href="../lib/layui-v2.6.3/css/layui.css"
+      media="all"
+    />
+    <link rel="stylesheet" href="../css/layuimini.css" media="all" />
+  </head>
+  <body>
+    <!-- 课程表格 -->
+    <table class="layui-table" lay-size="sm" id="courseTable"></table>
+
+    <!-- 工具栏模板 -->
+    <script type="text/html" id="courseTableToolbar">
+      <div class="layui-btn-container">
+        <button
+          class="layui-btn layui-btn-normal layui-btn-sm data-add-btn"
+          lay-event="add"
+        >
+          <i class="layui-icon layui-icon-add"></i> 添加课程
+        </button>
+        <button
+          class="layui-btn layui-btn-sm layui-btn-danger data-delete-btn"
+          lay-event="delete"
+        >
+          <i class="layui-icon layui-icon-delete"></i> 批量删除
+        </button>
+      </div>
+    </script>
+
+    <!-- 表格操作列模板 -->
+    <script type="text/html" id="courseTableOperation">
+      <button class="layui-btn layui-btn-normal layui-btn-xs" lay-event="edit">
+        编辑
+      </button>
+      <button class="layui-btn layui-btn-danger layui-btn-xs" lay-event="del">
+        删除
+      </button>
+    </script>
+
+    <!-- 课程模态框 -->
+    <div
+      class="layui-modal"
+      id="courseModal"
+      lay-size="lg"
+      style="display: none"
+    >
+      <div class="layui-modal-title">课程信息</div>
+      <div class="layui-modal-body">
+        <form class="layui-form" lay-filter="courseForm">
+          <div class="layui-form-item">
+            <label class="layui-form-label">课程编号</label>
+            <div class="layui-input-block">
+              <input
+                type="text"
+                name="courseId"
+                required
+                lay-verify="required"
+                placeholder="请输入课程编号"
+                class="layui-input"
+              />
+            </div>
+          </div>
+          <div class="layui-form-item">
+            <label class="layui-form-label">课程名称</label>
+            <div class="layui-input-block">
+              <input
+                type="text"
+                name="courseName"
+                required
+                lay-verify="required"
+                placeholder="请输入课程名称"
+                class="layui-input"
+              />
+            </div>
+          </div>
+          <div class="layui-form-item">
+            <label class="layui-form-label">时长(小时)</label>
+            <div class="layui-input-block">
+              <input
+                type="number"
+                name="duration"
+                required
+                lay-verify="required|number"
+                placeholder="请输入课程时长"
+                class="layui-input"
+              />
+            </div>
+          </div>
+          <div class="layui-form-item">
+            <label class="layui-form-label">费用(元)</label>
+            <div class="layui-input-block">
+              <input
+                type="number"
+                name="fee"
+                required
+                lay-verify="required|number"
+                placeholder="请输入课程费用"
+                class="layui-input"
+              />
+            </div>
+          </div>
+          <div class="layui-form-item">
+            <label class="layui-form-label">所需车辆类型</label>
+            <div class="layui-input-block">
+              <input
+                type="text"
+                name="vehicleType"
+                required
+                lay-verify="required"
+                placeholder="请输入所需车辆类型"
+                class="layui-input"
+              />
+            </div>
+          </div>
+        </form>
+      </div>
+      <div class="layui-modal-footer">
+        <button class="layui-btn layui-btn-primary" lay-event="cancel">
+          取消
+        </button>
+        <button class="layui-btn" lay-event="save">保存</button>
+      </div>
+    </div>
+
+    <script src="../lib/layui-v2.6.3/layui.js"></script>
+    <script>
+      layui.use(["form", "table", "layer"], function () {
+        var $ = layui.jquery;
+        var form = layui.form;
+        var table = layui.table;
+        var layer = layui.layer;
+        var modalIndex = null;
+
+        // 渲染课程表格（添加数据格式解析）
+        table.render({
+          elem: "#courseTable",
+          url: "class.json", // 后端接口/JSON文件路径
+          toolbar: "#courseTableToolbar",
+          defaultToolbar: [
+            "filter",
+            "exports",
+            "print",
+            {
+              title: "提示",
+              layEvent: "LAYTABLE_TIPS",
+              icon: "layui-icon-tips",
+            },
+          ],
+          // 核心：解析后端返回的数据格式（适配非标准格式）
+          parseData: function (res) {
+            // 假设后端直接返回数组[{}, {}]，无code/count字段
+            return {
+              code: 0, // 强制返回成功状态
+              msg: "", // 提示信息
+              count: res.length, // 总条数=数组长度
+              data: res, // 数据数组
+            };
+          },
+          cols: [
+            [
+              { type: "checkbox", width: 50 },
+              { field: "id", width: 80, title: "ID", sort: true },
+              { field: "courseId", width: 100, title: "课程编号", sort: true },
+              { field: "courseName", width: 200, title: "课程名称" },
+              {
+                field: "duration",
+                width: 100,
+                title: "时长(小时)",
+                sort: true,
+              },
+              { field: "fee", width: 100, title: "费用(元)", sort: true },
+              { field: "vehicleType", width: 200, title: "所需车辆类型" },
+              {
+                title: "操作",
+                minWidth: 180,
+                toolbar: "#courseTableOperation",
+                align: "center",
+              },
+            ],
+          ],
+          limits: [10, 15, 20],
+          limit: 15,
+          page: true,
+          skin: "line",
+        });
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>驾校管理系统 - 车辆使用调度</title>
+    <link
+      rel="stylesheet"
+      href="../lib/layui-v2.6.3/css/layui.css"
+      media="all"
+    />
+    <link rel="stylesheet" href="../css/layuimini.css" media="all" />
+  </head>
+  <body>
+    <script type="text/html" id="studentTableToolbar">
+      <div class="layui-btn-container">
+        <a href="car-reg.html">
+          <button
+            class="layui-btn layui-btn-normal layui-btn-sm data-add-btn"
+            lay-event="add"
+          >
+            添加车辆使用记录
+          </button></a
+        >
+      </div>
+    </script>
+
+    <table
+      class="layui-hide"
+      id="studentTable"
+      lay-filter="studentTableFilter"
+    ></table>
+
+    <!-- 维修状态模板 -->
+    <script type="text/html" id="isrepairTpl">
+      <input type="checkbox" name="isrepair" lay-skin="switch" lay-text="是|否"
+      lay-event="repaired" {{ d.isrepair === '1' ? 'checked' : '' }} />
+    </script>
+
+    <script type="text/html" id="studentTableOperation">
+      <a
+        class="layui-btn layui-btn-normal layui-btn-xs data-count-edit"
+        lay-event="detail"
+        >查看详情</a
+      >
+      <a class="layui-btn  layui-btn-xs data-count-edit" lay-event="edit"
+        >修改</a
+      >
+      <a
+        class="layui-btn layui-btn-xs layui-btn-danger data-count-delete"
+        lay-event="delete"
+        >删除</a
+      >
+    </script>
+
+    <script src="../lib/layui-v2.6.3/layui.js"></script>
+    <script>
+      layui.use(["form", "table"], function () {
+        var $ = layui.jquery;
+        var form = layui.form;
+        var table = layui.table;
+
+        // 渲染表格
+        var tableIns = table.render({
+          elem: "#studentTable",
+          url: "car.json",
+          toolbar: "#studentTableToolbar",
+          defaultToolbar: ["filter", "exports", "print"],
+          cols: [
+            [
+              { type: "checkbox", width: 50 },
+              { field: "id", width: 80, title: "ID", sort: true },
+              { field: "carId", width: 150, title: "车牌号", sort: true },
+              { field: "person", width: 100, title: "使用人" },
+              { field: "duration", width: 120, title: "使用时间", sort: true },
+              { field: "courseName", width: 120, title: "课程", sort: true },
+              {
+                field: "isrepair",
+                width: 120,
+                title: "是否维修",
+                templet: "#isrepairTpl",
+                align: "center",
+                sort: true,
+              },
+              {
+                title: "操作",
+                minWidth: 180,
+                toolbar: "#studentTableOperation",
+                align: "center",
+              },
+            ],
+          ],
+          limits: [10, 15, 20],
+          limit: 15,
+          page: true,
+          skin: "line",
+          parseData: function (res) {
+            if (!Array.isArray(res)) {
+              console.error("数据源格式错误，应为数组");
+              return { code: 1, msg: "数据格式错误", count: 0, data: [] };
+            }
+
+            return {
+              code: 0,
+              msg: "",
+              count: res.length,
+              data: res,
+            };
+          },
+        });
+        // 保持表单渲染确保开关显示正常
+        form.render("switch");
+      });
+    </script>
+  </body>
+</html>

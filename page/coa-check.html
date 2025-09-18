@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>驾校管理系统 - 教练状态更新</title>
+    <link
+      rel="stylesheet"
+      href="../lib/layui-v2.6.3/css/layui.css"
+      media="all"
+    />
+    <link rel="stylesheet" href="../css/layuimini.css" media="all" />
+  </head>
+  <body>
+    <script type="text/html" id="studentTableToolbar">
+      <div class="layui-btn-container">
+        <a href="coa-reg.html">
+          <button
+            class="layui-btn layui-btn-normal layui-btn-sm data-add-btn"
+            lay-event="add"
+          >
+            添加用户
+          </button></a
+        >
+      </div>
+    </script>
+
+    <table
+      class="layui-hide"
+      id="studentTable"
+      lay-filter="studentTableFilter"
+    ></table>
+
+    <script type="text/html" id="isLearning">
+      <input type="checkbox" name="isLearning" lay-skin="switch"
+      lay-text="是|否" lay-event="learning" lay-filter="modifyLearning" {{
+      d.isLearning == '1'? 'checked' : '' }}/>
+    </script>
+
+    <script type="text/html" id="isPassed">
+      <input type="checkbox" name="isPassed" lay-skin="switch" lay-text="是|否"
+      lay-event="passed" lay-filter="modifyPassed" {{ d.isPassed == '1'?
+      'checked' : '' }}/>
+    </script>
+
+    <script type="text/html" id="studentTableOperation">
+      <a
+        class="layui-btn layui-btn-normal layui-btn-xs data-count-edit"
+        lay-event="detail"
+        >查看详情</a
+      >
+      <a class="layui-btn  layui-btn-xs data-count-edit" lay-event="edit"
+        >修改</a
+      >
+      <a
+        class="layui-btn layui-btn-xs layui-btn-danger data-count-delete"
+        lay-event="delete"
+        >删除</a
+      >
+    </script>
+
+    <script src="../lib/layui-v2.6.3/layui.js"></script>
+    <script>
+      layui.use(["form", "table"], function () {
+        var $ = layui.jquery;
+        form = layui.form;
+        table = layui.table;
+
+        table.render({
+          elem: "#studentTable",
+          url: "userchange.json",
+          toolbar: "#studentTableToolbar",
+          defaultToolbar: [
+            "filter",
+            "exports",
+            "print",
+            {
+              title: "提示",
+              layEvent: "LAYTABLE_TIPS",
+              icon: "layui-icon-tips",
+            },
+          ],
+          cols: [
+            [
+              { type: "checkbox", width: 50 },
+              { field: "id", width: 80, title: "ID", sort: true },
+              { field: "realname", width: 80, title: "姓名" },
+              { field: "age", width: 100, title: "年龄", sort: true },
+              { field: "gender", width: 100, title: "性别" },
+              { field: "telephone", width: 120, title: "手机号码" },
+              { field: "classname", width: 160, title: "擅长课程类型" },
+              // 是否正在学车列
+              {
+                field: "isLearning",
+                width: 150,
+                title: "是否正在教学",
+                templet: "#isLearning",
+                unresize: true,
+                align: "center",
+              },
+              // 是否通过考试列
+              {
+                field: "isPassed",
+                width: 150,
+                title: "是否在职",
+                templet: "#isPassed",
+                unresize: true,
+                align: "center",
+              },
+              {
+                title: "操作",
+                minWidth: 130,
+                toolbar: "#studentTableOperation",
+                align: "center",
+              },
+            ],
+          ],
+          limits: [10, 15, 20],
+          limit: 15,
+          page: true,
+          skin: "line",
+        });
+      });
+    </script>
+  </body>
+</html>

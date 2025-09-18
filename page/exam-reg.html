@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>学员考试信息记录表</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#165DFF',
+                        success: '#00B42A',
+                        danger: '#F53F3F',
+                        warning: '#FF7D00',
+                        gray: {
+                            100: '#F2F3F5',
+                            200: '#E5E6EB',
+                            300: '#C9CDD4',
+                            400: '#86909C',
+                            500: '#4E5969',
+                            600: '#272E3B',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* 自定义工具类 */
+        .table-fixed-layout {
+            table-layout: fixed;
+        }
+        .content-auto {
+            content-visibility: auto;
+        }
+        
+        /* 页面基础样式 */
+        body {
+            background-color: #F2F3F5;
+            font-family: sans-serif;
+            color: #4E5969;
+        }
+        
+        /* 标题样式 */
+        .page-title {
+            font-size: clamp(1.5rem, 3vw, 2.5rem);
+            font-weight: bold;
+            color: #272E3B;
+            margin-bottom: 0.5rem;
+        }
+        .page-subtitle {
+            color: #86909C;
+        }
+        
+        /* 表格容器样式 */
+        .table-container {
+            background-color: white;
+            border-radius: 0.5rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            overflow: hidden;
+        }
+        
+        /* 表格样式 */
+        .exam-table {
+            width: 100%;
+            table-layout: fixed;
+        }
+        .exam-table th {
+            padding: 0.75rem 1rem;
+            text-align: left;
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: #4E5969;
+            background-color: #F2F3F5;
+            border-bottom: 1px solid #E5E6EB;
+        }
+        .exam-table td {
+            padding: 0.75rem 1rem;
+            font-size: 0.875rem;
+            border-bottom: 1px solid #E5E6EB;
+        }
+        .exam-table tr:hover {
+            background-color: #F9FAFB;
+            transition: background-color 0.2s ease;
+        }
+        
+        .status-pass {
+            background-color: rgba(0, 180, 42, 0.1);
+            color: #00B42A;
+        }
+        .status-absent {
+            background-color: rgba(255, 125, 0, 0.1);
+            color: #FF7D00;
+        }
+        .status-cheat {
+            background-color: rgba(245, 63, 63, 0.1);
+            color: #F53F3F;
+        }
+        
+    </style>
+</head>
+<body class="px-4 py-8">
+    <div class="container mx-auto">
+        <!-- 页面标题 -->
+        <div class="mb-8 text-center">
+            <h1 class="page-title">学员考试信息记录表</h1>
+            <p class="page-subtitle">包含学员编号、姓名、考试类型、成绩及特殊情况备注等信息</p>
+        </div>
+
+        <!-- 表格容器 -->
+        <div class="table-container">
+            <div class="overflow-x-auto">
+                <table class="exam-table">
+                    <thead>
+                        <tr>
+                            <th>序号</th>
+                            <th>学员编号</th>
+                            <th>姓名</th>
+                            <th>考试类型</th>
+                            <th>场次</th>
+                            <th>成绩详情</th>
+                            <th>通过情况</th>
+                            <th>备注</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- 科目一考试记录 -->
+                        <tr>
+                            <td>1</td>
+                            <td>XY2023001</td>
+                            <td>张三</td>
+                            <td>科目一（理论）</td>
+                            <td>2023-10-15 上午</td>
+                            <td>95分</td>
+                            <td>
+                                <span class="status-tag status-pass">
+                                    <i class="fa fa-check mr-1"></i>通过
+                                </span>
+                            </td>
+                            <td>-</td>
+                        </tr>
+                        <tr>
+                            <td>2</td>
+                            <td>XY2023002</td>
+                            <td>李四</td>
+                            <td>科目一（理论）</td>
+                            <td>2023-10-15 上午</td>
+                            <td>85分</td>
+                            <td>
+                                <span class="status-tag status-fail">
+                                    <i class="fa fa-times mr-1"></i>未通过
+                                </span>
+                            </td>
+                            <td>-</td>
+                        </tr>
+                        <tr>
+                            <td>3</td>
+                            <td>XY2023003</td>
+                            <td>王五</td>
+                            <td>科目一（理论）</td>
+                            <td>2023-10-15 上午</td>
+                            <td>-</td>
+                            <td>
+                                <span class="status-tag status-absent">
+                                    <i class="fa fa-exclamation mr-1"></i>缺考
+                                </span>
+                            </td>
+                            <td>未按时到场，无请假记录</td>
+                        </tr>
+
+                        <!-- 科目二考试记录 -->
+                        <tr>
+                            <td>4</td>
+                            <td>XY2023004</td>
+                            <td>赵六</td>
+                            <td>科目二（场地）</td>
+                            <td>2023-10-20 上午</td>
+                            <td>
+                                <span class="font-medium">总分:96</span>
+                            </td>
+                            <td>
+                                <span class="status-tag status-pass">
+                                    <i class="fa fa-check mr-1"></i>通过
+                                </span>
+                            </td>
+                            <td>-</td>
+                        </tr>
+                        <tr>
+                            <td>5</td>
+                            <td>XY2023005</td>
+                            <td>钱七</td>
+                            <td>科目二（场地）</td>
+                            <td>2023-10-20 下午</td>
+                            <td>
+                                <span class="font-medium">总分:76</span>
+                            </td>
+                            <td>
+                                <span class="status-tag status-fail">
+                                    <i class="fa fa-times mr-1"></i>未通过
+                                </span>
+                            </td>
+                            <td>坡道定点扣分较多</td>
+                        </tr>
+                        <tr>
+                            <td>6</td>
+                            <td>XY2023006</td>
+                            <td>孙八</td>
+                            <td>科目二（场地）</td>
+                            <td>2023-10-20 下午</td>
+                            <td>-</td>
+                            <td>
+                                <span class="status-tag status-cheat">
+                                    <i class="fa fa-ban mr-1"></i>作弊
+                                </span>
+                            </td>
+                            <td>考试过程中使用通讯设备，按作弊处理</td>
+                        </tr>
+
+                        <!-- 科目三考试记录 -->
+                        <tr>
+                            <td>7</td>
+                            <td>XY2023007</td>
+                            <td>周九</td>
+                            <td>科目三（路考）</td>
+                            <td>2023-10-25 上午</td>
+                            <td>85分</td>
+                            <td>
+                                <span class="status-tag status-pass">
+                                    <i class="fa fa-check mr-1"></i>通过
+                                </span>
+                            </td>
+                            <td>-</td>
+                        </tr>
+                        <tr>
+                            <td>8</td>
+                            <td>XY2023008</td>
+                            <td>吴十</td>
+                            <td>科目三（路考）</td>
+                            <td>2023-10-25 下午</td>
+                            <td>78分</td>
+                            <td>
+                                <span class="status-tag status-fail">
+                                    <i class="fa fa-times mr-1"></i>未通过
+                                </span>
+                            </td>
+                            <td>直线行驶偏离方向</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+</body>
+</html>

@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>驾校管理系统 - 学员考试成绩管理</title>
+    <link
+      rel="stylesheet"
+      href="../lib/layui-v2.6.3/css/layui.css"
+      media="all"
+    />
+    <link rel="stylesheet" href="../css/layuimini.css" media="all" />
+  </head>
+  <body>
+    <table
+      class="layui-hide"
+      id="studentTable"
+      lay-filter="studentTableFilter"
+    ></table>
+
+    <!-- 考试通过状态模板 -->
+    <script type="text/html" id="passTpl">
+      <input type="checkbox" name="pass" lay-skin="switch"
+      lay-text="通过|未通过" lay-event="passStatus" {{ d.pass === '1' ?
+      'checked' : '' }} />
+    </script>
+
+    <script type="text/html" id="studentTableOperation">
+      <a
+        class="layui-btn layui-btn-normal layui-btn-xs data-count-edit"
+        lay-event="detail"
+        >查看详情</a
+      >
+      <a class="layui-btn  layui-btn-xs data-count-edit" lay-event="edit"
+        >修改成绩</a
+      >
+      <a
+        class="layui-btn layui-btn-xs layui-btn-danger data-count-delete"
+        lay-event="delete"
+        >删除记录</a
+      >
+    </script>
+
+    <script src="../lib/layui-v2.6.3/layui.js"></script>
+    <script>
+      layui.use(["form", "table", "layer"], function () {
+        var $ = layui.jquery;
+        var form = layui.form;
+        var table = layui.table;
+        var layer = layui.layer;
+
+        // 定义数据验证规则
+        const validationRules = {
+          id: { type: "number", required: true, message: "记录ID必须为数字" },
+          studentId: {
+            type: "string",
+            required: true,
+            message: "学员编号不能为空",
+          },
+          studentName: {
+            type: "string",
+            required: true,
+            message: "学员姓名不能为空",
+          },
+          examType: {
+            type: "string",
+            required: true,
+            message: "考试类型不能为空",
+          },
+          score: {
+            type: "number",
+            required: true,
+            min: 0,
+            max: 100,
+            message: "成绩必须为0-100之间的数字",
+          },
+          pass: {
+            type: "string",
+            required: true,
+            enum: ["0", "1"],
+            message: "是否通过必须为0或1",
+          },
+          examDate: {
+            type: "string",
+            required: true,
+            pattern: /^\d{4}-\d{2}-\d{2}$/,
+            message: "考试日期格式应为YYYY-MM-DD",
+          },
+        };
+
+        // 显示数据错误信息
+        function showDataError(message) {
+          const errorEl = $("#dataError");
+          errorEl
+            .html(
+              `<i class="layui-icon layui-icon-warning"></i> <strong>数据错误：</strong>${message}`
+            )
+            .show();
+          layer.msg(`数据格式错误：${message}`, { icon: 5, time: 3000 });
+          console.error("数据验证失败:", message);
+        }
+
+        // 隐藏错误信息
+        function hideDataError() {
+          $("#dataError").hide().html("");
+        }
+
+        // 验证单条记录
+        function validateRecord(record, index) {
+          const errors = [];
+
+          // 遍历验证规则
+          for (const [field, rule] of Object.entries(validationRules)) {
+            // 检查必填字段
+            if (
+              rule.required &&
+              (record[field] === undefined || record[field] === null)
+            ) {
+              errors.push(`第${index + 1}行：${rule.message}`);
+              continue;
+            }
+
+            // 验证字段类型
+            if (typeof record[field] !== rule.type) {
+              errors.push(
+                `第${index + 1}行：${field}字段类型错误，应为${rule.type}`
+              );
+              continue;
+            }
+
+            // 验证数值范围
+            if (
+              rule.min !== undefined &&
+              rule.max !== undefined &&
+              (record[field] < rule.min || record[field] > rule.max)
+            ) {
+              errors.push(`第${index + 1}行：${rule.message}`);
+            }
+
+            // 验证枚举值
+            if (rule.enum && !rule.enum.includes(record[field])) {
+              errors.push(`第${index + 1}行：${rule.message}`);
+            }
+
+            // 验证正则表达式
+            if (rule.pattern && !rule.pattern.test(record[field])) {
+              errors.push(`第${index + 1}行：${rule.message}`);
+            }
+          }
+
+          return errors;
+        }
+
+        // 渲染表格
+        var tableIns = table.render({
+          elem: "#studentTable",
+          url: "exam.json",
+          toolbar: "#studentTableToolbar",
+          defaultToolbar: ["filter", "exports", "print"],
+          cols: [
+            [
+              { type: "checkbox", width: 50 },
+              { field: "id", width: 80, title: "ID", sort: true },
+              { field: "studentId", width: 120, title: "学员编号", sort: true },
+              { field: "studentName", width: 100, title: "学员姓名" },
+              { field: "examType", width: 120, title: "考试类型", sort: true },
+              { field: "score", width: 100, title: "成绩", sort: true },
+              {
+                field: "pass",
+                width: 120,
+                title: "是否通过",
+                templet: "#passTpl",
+                align: "center",
+                sort: true,
+              },
+              { field: "examDate", width: 160, title: "考试日期", sort: true },
+              {
+                title: "操作",
+                minWidth: 180,
+                toolbar: "#studentTableOperation",
+                align: "center",
+              },
+            ],
+          ],
+          limits: [10, 15, 20],
+          limit: 15,
+          page: true,
+          skin: "line",
+          // 数据解析和验证
+          parseData: function (res) {
+            hideDataError(); // 先隐藏错误信息
+
+            // 验证数据是否存在
+            if (!res) {
+              showDataError("未获取到任何数据，请检查数据源");
+              return { code: 1, msg: "数据为空", count: 0, data: [] };
+            }
+
+            // 验证标准Layui数据格式
+            let dataList;
+            if (typeof res === "object") {
+              // 标准格式：{code: 0, msg: "", count: 100, data: [...]}
+              if (res.code !== undefined && res.data !== undefined) {
+                if (res.code !== 0) {
+                  showDataError(`服务器返回错误：${res.msg || "未知错误"}`);
+                  return { code: 1, msg: res.msg, count: 0, data: [] };
+                }
+
+                if (!Array.isArray(res.data)) {
+                  showDataError("返回的data字段不是数组类型");
+                  return { code: 1, msg: "数据格式错误", count: 0, data: [] };
+                }
+
+                dataList = res.data;
+              }
+              // 非标准格式，但本身是数组
+              else if (Array.isArray(res)) {
+                dataList = res;
+              }
+              // 无效格式
+              else {
+                showDataError("返回数据格式错误，应为对象或数组");
+                return { code: 1, msg: "数据格式错误", count: 0, data: [] };
+              }
+            } else {
+              showDataError(
+                `返回数据类型错误，应为对象或数组，实际为${typeof res}`
+              );
+              return { code: 1, msg: "数据类型错误", count: 0, data: [] };
+            }
+
+            // 返回标准格式数据给表格
+            return {
+              code: 0,
+              msg: "",
+              count: dataList.length,
+              data: dataList,
+            };
+          },
+        });
+
+        // 保持表单渲染确保开关显示正常
+        form.render("switch");
+      });
+    </script>
+  </body>
+</html>

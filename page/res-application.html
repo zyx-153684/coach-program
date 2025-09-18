@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>驾校学员预约系统 - 预约表单</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+      href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css"
+      rel="stylesheet"
+    />
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              primary: "#165DFF", // 定义 primary 颜色（驾校系统常用蓝色）
+            },
+          },
+        },
+      };
+    </script>
+
+    <style type="text/tailwindcss">
+      @layer utilities {
+        .content-auto {
+          content-visibility: auto;
+        }
+        .text-shadow {
+          text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        .transition-all-300 {
+          transition: all 300ms ease-in-out;
+        }
+        .scale-hover {
+          transition: transform 0.3s ease;
+        }
+        .scale-hover:hover {
+          transform: scale(1.02);
+        }
+      }
+    </style>
+  </head>
+  <body
+    class="bg-gray-100 font-sans text-gray-700 min-h-screen flex flex-col p-4 md:p-6"
+  >
+    <div
+      class="bg-white rounded-xl shadow-card p-6 md:p-8 transform transition-all duration-500 max-w-4xl mx-auto w-full"
+    >
+      <h3
+        class="text-xl font-bold mb-6 pb-3 border-b border-gray-200"
+        id="formTitle"
+      >
+        理论课程预约
+      </h3>
+
+      <form id="reservationForm" class="space-y-6">
+        <!-- 公共字段 -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div>
+            <label
+              for="reservationDate"
+              class="block text-gray-600 mb-2 font-medium"
+              >预约日期 <span class="text-danger">*</span></label
+            >
+            <div class="relative">
+              <input
+                type="date"
+                id="reservationDate"
+                class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-all-300"
+                required
+              />
+              <i
+                class="fa fa-calendar absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-400"
+              ></i>
+            </div>
+          </div>
+
+          <div>
+            <label
+              for="reservationTime"
+              class="block text-gray-600 mb-2 font-medium"
+              >预约时间段 <span class="text-danger">*</span></label
+            >
+            <div class="relative">
+              <select
+                id="reservationTime"
+                class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none appearance-none transition-all-300"
+                required
+              >
+                <option value="">请选择时间段</option>
+                <option value="morning">上午 (08:00-12:00)</option>
+                <option value="afternoon">下午 (13:30-17:30)</option>
+                <option value="evening">晚上 (18:30-21:00)</option>
+              </select>
+              <i
+                class="fa fa-clock-o absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-400"
+              ></i>
+            </div>
+          </div>
+        </div>
+        <div>
+          <label class="block text-gray-600 mb-3 font-medium"
+            >预约类型 <span class="text-danger">*</span></label
+          >
+          <div class="flex flex-wrap gap-4">
+            <label
+              class="inline-flex items-center p-3 border-2 border-primary bg-primary/5 rounded-lg cursor-pointer"
+            >
+              <input
+                type="radio"
+                name="reservationType"
+                value="course"
+                class="w-4 h-4 text-primary focus:ring-primary"
+                checked
+              />
+              <span class="ml-2">理论课程</span>
+            </label>
+            <label
+              class="inline-flex items-center p-3 border-2 border-gray-200 hover:border-primary/50 rounded-lg cursor-pointer transition-all-300"
+            >
+              <input
+                type="radio"
+                name="reservationType"
+                value="practice"
+                class="w-4 h-4 text-primary focus:ring-primary"
+              />
+              <span class="ml-2">练车预约</span>
+            </label>
+            <label
+              class="inline-flex items-center p-3 border-2 border-gray-200 hover:border-primary/50 rounded-lg cursor-pointer transition-all-300"
+            >
+              <input
+                type="radio"
+                name="reservationType"
+                value="exam"
+                class="w-4 h-4 text-primary focus:ring-primary"
+              />
+              <span class="ml-2">考试预约</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- 理论课程 -->
+        <div id="courseFields" class="space-y-6">
+          <div>
+            <label
+              for="courseSubject"
+              class="block text-gray-600 mb-2 font-medium"
+              >课程科目 <span class="text-danger">*</span></label
+            >
+            <div class="relative">
+              <select
+                id="courseSubject"
+                class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none appearance-none transition-all-300"
+                required
+              >
+                <option value="">请选择科目</option>
+                <option value="subject1">
+                  科目一（道路交通安全法律、法规和相关知识）
+                </option>
+                <option value="subject4">科目四（安全文明驾驶常识）</option>
+              </select>
+              <i
+                class="fa fa-chevron-down absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-400"
+              ></i>
+            </div>
+          </div>
+
+          <div>
+            <label for="studyMode" class="block text-gray-600 mb-2 font-medium"
+              >学习方式 <span class="text-danger">*</span></label
+            >
+            <div class="flex space-x-4">
+              <label class="inline-flex items-center cursor-pointer">
+                <input
+                  type="radio"
+                  name="studyMode"
+                  value="online"
+                  class="w-4 h-4 text-primary focus:ring-primary"
+                  checked
+                />
+                <span class="ml-2">线上学习</span>
+              </label>
+              <label class="flex items-center cursor-pointer">
+                <input
+                  type="radio"
+                  name="studyMode"
+                  value="offline"
+                  class="w-4 h-4 text-primary focus:ring-primary"
+                />
+                <span class="ml-2">线下课堂</span>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <!-- 练车-->
+        <div id="practiceFields" class="space-y-6 hidden">
+          <div>
+            <label
+              for="practiceSubject"
+              class="block text-gray-600 mb-2 font-medium"
+              >练习科目 <span class="text-danger">*</span></label
+            >
+            <div class="relative">
+              <select
+                id="practiceSubject"
+                class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none appearance-none transition-all-300"
+                required
+              >
+                <option value="">请选择科目</option>
+                <option value="subject2">科目二（场地驾驶技能）</option>
+                <option value="subject3">科目三（道路驾驶技能）</option>
+              </select>
+              <i
+                class="fa fa-chevron-down absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-400"
+              ></i>
+            </div>
+          </div>
+
+          <div>
+            <label for="instructor" class="block text-gray-600 mb-2 font-medium"
+              >教练选择 <span class="text-danger">*</span></label
+            >
+            <div class="relative">
+              <select
+                id="instructor"
+                class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none appearance-none transition-all-300"
+                required
+              >
+                <option value="">请选择教练</option>
+                <option value="1">王教练 (科目二)</option>
+                <option value="2">李教练 (科目二)</option>
+                <option value="3">张教练 (科目三)</option>
+                <option value="4">刘教练 (科目三)</option>
+              </select>
+              <i
+                class="fa fa-chevron-down absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-400"
+              ></i>
+            </div>
+          </div>
+
+          <div>
+            <label
+              for="vehicleType"
+              class="block text-gray-600 mb-2 font-medium"
+              >车辆类型 <span class="text-danger">*</span></label
+            >
+            <div class="relative">
+              <select
+                id="vehicleType"
+                class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none appearance-none transition-all-300"
+                required
+              >
+                <option value="">请选择车辆类型</option>
+                <option value="manual">手动挡</option>
+                <option value="automatic">自动挡</option>
+              </select>
+              <i
+                class="fa fa-chevron-down absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-400"
+              ></i>
+            </div>
+          </div>
+        </div>
+
+        <!-- 考试 -->
+        <div id="examFields" class="space-y-6 hidden">
+          <div>
+            <label
+              for="examSubject"
+              class="block text-gray-600 mb-2 font-medium"
+              >考试科目 <span class="text-danger">*</span></label
+            >
+            <div class="relative">
+              <select
+                id="examSubject"
+                class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none appearance-none transition-all-300"
+                required
+              >
+                <option value="">请选择科目</option>
+                <option value="subject1">
+                  科目一（道路交通安全法律、法规和相关知识）
+                </option>
+                <option value="subject2">科目二（场地驾驶技能）</option>
+                <option value="subject3">科目三（道路驾驶技能）</option>
+                <option value="subject4">科目四（安全文明驾驶常识）</option>
+              </select>
+              <i
+                class="fa fa-chevron-down absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-400"
+              ></i>
+            </div>
+          </div>
+
+          <div>
+            <label
+              for="examLocation"
+              class="block text-gray-600 mb-2 font-medium"
+              >考试地点 <span class="text-danger">*</span></label
+            >
+            <div class="relative">
+              <select
+                id="examLocation"
+                class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none appearance-none transition-all-300"
+                required
+              >
+                <option value="">请选择考试地点</option>
+                <option value="location1">第一考场（理论考试中心）</option>
+                <option value="location2">第二考场（科目二训练基地）</option>
+                <option value="location3">第三考场（科目三道路考场）</option>
+              </select>
+              <i
+                class="fa fa-chevron-down absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-400"
+              ></i>
+            </div>
+          </div>
+        </div>
+
+        <!-- 提交按钮 -->
+        <div class="flex justify-end pt-4 border-t border-gray-100">
+          <button
+            type="button"
+            class="px-6 py-3 border border-gray-300 rounded-lg mr-3 hover:bg-gray-50 transition-all-300"
+          >
+            取消
+          </button>
+          <button
+            type="submit"
+            class="bg-primary hover:bg-primary/90 text-white px-6 py-3 rounded-lg transition-all-300"
+          >
+            <i class="fa fa-check mr-1"></i>提交预约
+          </button>
+        </div>
+      </form>
+    </div>
+
+    <script>
+      // 设置默认日期为今天
+      document.addEventListener("DOMContentLoaded", function () {
+        const today = new Date().toISOString().split("T")[0];
+        document.getElementById("reservationDate").value = today;
+
+        // 预约类型切换逻辑
+        const reservationTypes = document.querySelectorAll(
+          'input[name="reservationType"]'
+        );
+        const courseFields = document.getElementById("courseFields");
+        const practiceFields = document.getElementById("practiceFields");
+        const examFields = document.getElementById("examFields");
+        const formTitle = document.getElementById("formTitle");
+
+        reservationTypes.forEach((radio) => {
+          radio.addEventListener("change", function () {
+            // 重置所有字段容器的显示状态
+            courseFields.classList.add("hidden");
+            practiceFields.classList.add("hidden");
+            examFields.classList.add("hidden");
+
+            // 重置所有类型选择的样式
+            reservationTypes.forEach((r) => {
+              const label = r.closest("label");
+              label.classList.remove("border-primary", "bg-primary/5");
+              label.classList.add("border-gray-200");
+            });
+
+            // 设置当前选中类型的样式
+            const currentLabel = this.closest("label");
+            currentLabel.classList.remove("border-gray-200");
+            currentLabel.classList.add("border-primary", "bg-primary/5");
+
+            // 显示对应字段并更新标题
+            if (this.value === "course") {
+              courseFields.classList.remove("hidden");
+              formTitle.textContent = "理论课程预约";
+            } else if (this.value === "practice") {
+              practiceFields.classList.remove("hidden");
+              formTitle.textContent = "练车预约";
+            } else if (this.value === "exam") {
+              examFields.classList.remove("hidden");
+              formTitle.textContent = "考试预约";
+            }
+          });
+        });
+
+        // 表单提交处理
+        document
+          .getElementById("reservationForm")
+          .addEventListener("submit", function (e) {
+            e.preventDefault();
+
+            // 在实际应用中，这里会有表单验证和数据提交逻辑
+            alert("预约提交成功！我们将尽快为您安排。");
+            this.reset();
+            // 重置日期为今天
+            document.getElementById("reservationDate").value = today;
+            // 重置为默认选中的理论课程
+            document.querySelector(
+              'input[name="reservationType"][value="course"]'
+            ).checked = true;
+            // 触发change事件以更新显示状态
+            document
+              .querySelector('input[name="reservationType"][value="course"]')
+              .dispatchEvent(new Event("change"));
+          });
+      });
+    </script>
+  </body>
+</html>

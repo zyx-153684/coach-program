@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>驾校管理系统 - 学员信息查询</title>
+    <!-- 引入Bootstrap样式 -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <style>
+      .query-container {
+        max-width: 1000px;
+        margin: 30px auto;
+        padding: 20px;
+      }
+      .back {
+        display: inline-block;
+        margin-right: 10px; /* 修复语法错误 */
+        color: white;
+        text-decoration: none;
+        font-size: 16px;
+        border: 1px solid #0d6efd;
+        background-color: #0d6efd;
+        padding: 6px 12px;
+        border-radius: 6px;
+      }
+      .back:hover {
+        color: white;
+        background-color: #0b5ed7;
+        border-color: #0a58ca;
+      }
+
+      .query-form {
+        background-color: #f8f9fa;
+        padding: 25px;
+        border-radius: 8px;
+        margin-bottom: 20px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+      }
+      .result-table {
+        border-radius: 8px;
+        overflow: hidden;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+      }
+      .no-result {
+        text-align: center;
+        padding: 50px;
+        display: none;
+        color: #6c757d;
+      }
+      .error-tip {
+        color: #dc3545;
+        font-size: 0.875rem;
+        margin-top: 5px;
+        display: none;
+      }
+      .loading {
+        text-align: center;
+        padding: 30px;
+        display: none;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container query-container">
+      <!-- 页面标题 -->
+      <div class="text-center mb-4">
+        <h2 class="text-primary">学员信息查询</h2>
+        <a href="../stu_index.html" class="back">返回首页</a>
+        <p class="text-muted">请输入查询条件，支持多条件组合查询</p>
+      </div>
+
+      <!-- 查询表单 -->
+      <div class="query-form">
+        <form id="queryForm">
+          <div class="row g-3">
+            <!-- 学员编号查询 -->
+            <div class="col-md-4">
+              <label for="queryId" class="form-label">学员编号</label>
+              <input
+                type="text"
+                class="form-control"
+                id="queryId"
+                placeholder="例如：JY1689000000000123"
+              />
+            </div>
+
+            <!-- 姓名查询 -->
+            <div class="col-md-4">
+              <label for="queryName" class="form-label">学员姓名</label>
+              <input
+                type="text"
+                class="form-control"
+                id="queryName"
+                placeholder="请输入姓名"
+              />
+            </div>
+
+            <!-- 身份证号查询 -->
+            <div class="col-md-4">
+              <label for="queryIdCard" class="form-label">身份证号</label>
+              <input
+                type="text"
+                class="form-control"
+                id="queryIdCard"
+                placeholder="请输入18位身份证号"
+              />
+              <div class="error-tip" id="idCardError">
+                请输入有效的18位身份证号
+              </div>
+            </div>
+
+            <!-- 联系电话查询 -->
+            <div class="col-md-4">
+              <label for="queryPhone" class="form-label">联系电话</label>
+              <input
+                type="tel"
+                class="form-control"
+                id="queryPhone"
+                placeholder="请输入11位手机号"
+              />
+              <div class="error-tip" id="phoneError">
+                请输入有效的11位手机号
+              </div>
+            </div>
+
+            <!-- 课程类型查询 -->
+            <div class="col-md-4">
+              <label for="queryCourse" class="form-label">课程类型</label>
+              <select class="form-select" id="queryCourse">
+                <option value="">全部课程</option>
+                <option value="C1手动挡基础课程">C1手动挡基础课程</option>
+                <option value="科目二专项训练课程">科目二专项训练课程</option>
+                <option value="科目三道路驾驶课程">科目三道路驾驶课程</option>
+                <option value="C2自动挡综合课程">C2自动挡综合课程</option>
+              </select>
+            </div>
+
+            <!-- 按钮区域 -->
+            <div class="col-md-4 d-flex align-items-end">
+              <div class="d-flex gap-3 w-100">
+                <button
+                  type="button"
+                  class="btn btn-primary w-50"
+                  id="searchBtn"
+                >
+                  查询
+                </button>
+                <button
+                  type="reset"
+                  class="btn btn-secondary w-50"
+                  id="resetBtn"
+                >
+                  重置
+                </button>
+              </div>
+            </div>
+          </div>
+        </form>
+      </div>
+      <!-- 无结果提示 -->
+      <div class="no-result" id="noResult">
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          width="64"
+          height="64"
+          fill="currentColor"
+          class="bi bi-search"
+          viewBox="0 0 16 16"
+        >
+          <path
+            d="M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.003c.04.06.082.121.122.185l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1.007 1.007 0 0 0-.185-.122zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0z"
+          />
+        </svg>
+        <p class="mt-3">未查询到符合条件的学员信息</p>
+      </div>
+
+      <!-- 结果表格 -->
+      <div class="result-table" id="resultTable" style="display: none">
+        <table class="table table-hover table-striped mb-0">
+          <thead class="table-primary">
+            <tr>
+              <th>学员编号</th>
+              <th>姓名</th>
+              <th>性别</th>
+              <th>身份证号</th>
+              <th>联系电话</th>
+              <th>课程类型</th>
+              <th>缴费金额(元)</th>
+            </tr>
+          </thead>
+          <tbody id="resultBody">
+            <!-- 查询结果将动态插入这里 -->
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- 引入Bootstrap与jQuery -->
+    <script src="https://cdn.jsdelivr.net/npm/jquery@3.6.4/dist/jquery.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+      $(function () {
+        // 模拟学员数据（实际应用中会从后端获取）
+        const mockStudents = [
+          {
+            id: "JY1689000000000123",
+            name: "张三",
+            gender: "男",
+            idCard: "110101199001011234",
+            phone: "13800138000",
+            course: "C1手动挡基础课程",
+            payment: "3800.00",
+          },
+          {
+            id: "JY1689000000111456",
+            name: "李四",
+            gender: "女",
+            idCard: "310101199203045678",
+            phone: "13900139000",
+            course: "C2自动挡综合课程",
+            payment: "4200.00",
+          },
+          {
+            id: "JY1689000000222789",
+            name: "王五",
+            gender: "男",
+            idCard: "440101199505067890",
+            phone: "13700137000",
+            course: "科目二专项训练课程",
+            payment: "1500.00",
+          },
+          {
+            id: "JY1689000000333012",
+            name: "赵六",
+            gender: "女",
+            idCard: "510101199807081234",
+            phone: "13600136000",
+            course: "科目三道路驾驶课程",
+            payment: "1800.00",
+          },
+          {
+            id: "JY1689000000444345",
+            name: "孙七",
+            gender: "男",
+            idCard: "120101200009105678",
+            phone: "13500135000",
+            course: "C1手动挡基础课程",
+            payment: "3800.00",
+          },
+        ];
+
+        // 重置按钮事件（移到根级别，修复绑定位置错误）
+        $("#resetBtn").click(function () {
+          // 清空所有输入
+          $("#queryForm")[0].reset();
+          // 隐藏所有结果相关元素
+          $("#resultTable").hide();
+          $("#noResult").hide();
+          $(".error-tip").hide();
+        });
+
+        // 查询按钮点击事件
+        $("#searchBtn").click(function () {
+          // 隐藏所有结果相关元素
+          $("#resultTable").hide();
+          $("#noResult").hide();
+          $(".error-tip").hide();
+
+          // 显示加载提示（注意：此处原代码缺少loading元素定义，仅修复绑定位置问题）
+          $("#loading").show();
+
+          // 获取查询条件
+          const queryId = $("#queryId").val().trim();
+          const queryName = $("#queryName").val().trim().toLowerCase();
+          const queryIdCard = $("#queryIdCard").val().trim();
+          const queryPhone = $("#queryPhone").val().trim();
+          const queryCourse = $("#queryCourse").val();
+
+          // 验证身份证号格式（如果输入了）
+          let isValid = true;
+          if (
+            queryIdCard &&
+            !/(^\d{18}$)|(^\d{17}(\d|X|x)$)/.test(queryIdCard)
+          ) {
+            $("#idCardError").show();
+            isValid = false;
+          }
+
+          // 验证手机号格式（如果输入了）
+          if (queryPhone && !/^1[3-9]\d{9}$/.test(queryPhone)) {
+            $("#phoneError").show();
+            isValid = false;
+          }
+
+          if (!isValid) {
+            $("#loading").hide();
+            return;
+          }
+
+          // 原查询逻辑（未实现，保持不变）
+        });
+      });
+    </script>
+  </body>
+</html>

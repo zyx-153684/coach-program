@@ -1,0 +1,47 @@
+[
+  {
+    "id": 1,
+    "studentId": "S2023001",
+    "studentName": "张三",
+    "examType": "科目一",
+    "score": 92,
+    "pass": "1",
+    "examDate": "2023-05-10"
+  },
+  {
+    "id": 2,
+    "studentId": "S2023002",
+    "studentName": "李四",
+    "examType": "科目二",
+    "score": 85,
+    "pass": "1",
+    "examDate": "2023-05-15"
+  },
+  {
+    "id": 3,
+    "studentId": "S2023003",
+    "studentName": "王五",
+    "examType": "科目二",
+    "score": 78,
+    "pass": "0",
+    "examDate": "2023-05-15"
+  },
+  {
+    "id": 4,
+    "studentId": "S2023004",
+    "studentName": "赵六",
+    "examType": "科目三",
+    "score": 90,
+    "pass": "1",
+    "examDate": "2023-05-20"
+  },
+  {
+    "id": 5,
+    "studentId": "S2023005",
+    "studentName": "钱七",
+    "examType": "科目四",
+    "score": 88,
+    "pass": "1",
+    "examDate": "2023-05-25"
+  }
+]
